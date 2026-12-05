@@ -5,7 +5,7 @@
   "order": 1,
   "parent": "private-connect",
   "source": "docs/private-named-tunnel.zh.md",
-  "sourceRevision": "0b621488c588d1448c7bd3a0f23e40a1ab254057"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
@@ -24,7 +24,7 @@
 ## 配置固定地址
 
 1. 在 Cloudflare One 打开 **Networks → Connectors → Cloudflare Tunnels**（控制台名称可能变化），创建 Cloudflared Tunnel，私下保管连接器令牌。
-2. 打开 **Bot 设置 → 连接 → 添加连接 → 用手机连接这台电脑 → 已安装 App，开始连接 → 进阶方式 → 固定 Cloudflare Tunnel**。旧版本入口为**私有连接 → 固定地址**。
+2. 打开 **Bot 设置 → 连接与设备 → 添加连接 → 用手机连接这台电脑 → 已安装 App，开始连接 → 进阶方式 → 固定 Cloudflare Tunnel**。旧版本入口为**私有连接 → 固定地址**。
 3. 填写纯主机名，例如 `bot.example.com`，在受保护字段填写连接器令牌并保存，记下 Tobs 的专用设备网关端口。完成下一步前，公网检查可能失败。
 4. 在该 Tunnel 的 **Published application routes**（旧称 Public Hostname）中，将主机名指向 HTTP 服务 `http://127.0.0.1:PORT`，把 `PORT` 换成 Tobs 实际显示的端口。连接器在 Host 上运行，loopback 指的就是 Host。不要转发 DSH 网页/管理端口。
 5. 等 Tobs 公网检查通过后显示手机配对码，完成[所选连接验证](/zh/docs/private-connect/#验证所选连接)。
@@ -58,6 +58,10 @@ tobs devices
 5. 让我在本机扫码、核对 Host 指纹并批准准确手机公钥，配对材料不进入聊天。用手机流量或外部 Wi-Fi 验证真实 Bot 回复，经授权再验证连接器重启后固定地址可用。不能仅凭健康检查或进程运行宣布完成。
 6. 报告修改资源、真实结果和待完成的手机/网络步骤，给出仅针对这条 Tunnel/DNS 的恢复与移除方法。保留 Profile 和其他资源；撤销手机与移除隧道分别处理。
 ```
+
+## 让 Host Member 凭地址登录
+
+默认只有已配对的设备能使用这条连接。团队模式下，Host Owner 可以在已连接的连接上打开**连接详情**，开启**允许凭地址登录**。之后 Host Member 在手机、桌面或网页上输入这个 HTTPS 地址、用户名和密码即可登录，邀请里也会列出该地址。地址会在公网上可被发现，任何人都可以尝试密码；这条连接有独立的登录限流，不会拖慢其他连接上的登录：经它每分钟最多尝试 20 次，每个用户名每分钟 5 次，因此多次猜错可能让某个用户名短时间内无法凭地址登录。大量未认证的连接可能短暂延迟新的凭地址登录，但不会断开已登录的设备。关闭后这些连接会再次断开。替换连接会关闭此设置。CLI：`tobs private-route allow-address-sign-in custom --confirm` 和 `tobs private-route deny-address-sign-in custom --confirm`。
 
 ## 恢复与移除
 

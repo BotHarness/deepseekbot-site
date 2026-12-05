@@ -5,7 +5,7 @@
   "order": 2,
   "parent": "private-connect",
   "source": "docs/private-ingress.zh.md",
-  "sourceRevision": "0b621488c588d1448c7bd3a0f23e40a1ab254057"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
@@ -30,7 +30,7 @@
 
 ## 开启
 
-Bot 设置 → 连接 → 添加连接 → 用手机连接这台电脑 → 已安装 App，开始连接 → 进阶方式 → **自己的代理或隧道**。填写 HTTPS 地址，选择 **保存并检查**，页面会显示要转发到的本机端口。这个端口默认只监听 `127.0.0.1`，所以代理要装在同一台电脑上；代理在局域网另一台机器上时，打开 **允许局域网内其他机器转发**。
+Bot 设置 → 连接与设备 → 添加连接 → 用手机连接这台电脑 → 已安装 App，开始连接 → 进阶方式 → **自己的代理或隧道**。填写 HTTPS 地址，选择 **保存并检查**，页面会显示要转发到的本机端口。这个端口默认只监听 `127.0.0.1`，所以代理要装在同一台电脑上；代理在局域网另一台机器上时，打开 **允许局域网内其他机器转发**。
 
 CLI：`tobs private-ingress-enable --origin https://bot.example.com --confirm`（代理在其他机器上时加 `--lan`），用 `tobs devices` 查看状态（`privateTunnel.originPort` 就是要转发到的端口），关闭用 `tobs private-ingress-disable --confirm`。
 
@@ -56,6 +56,10 @@ frp 的常规代理由 Host 旁的 `frpc` 主动连接公网服务器的 `frps`�
 5. 让我在本机扫码、核对 Host 指纹并批准准确手机公钥，配对材料不进入聊天。在目标外网或约定内网验证真实 Bot 回复、重连及经授权的测试手机撤销。无法执行的手机/模型检查明确标为待完成。
 6. 报告修改资源、真实检查和剩余步骤，给出只针对本次配置的重启与回退方法；保留 Host Profile、其他代理规则、证书和设备授权。
 ```
+
+## 让 Host Member 凭地址登录
+
+默认只有已配对的设备能使用这条连接。团队模式下，Host Owner 可以在已连接的连接上打开**连接详情**，开启**允许凭地址登录**。之后 Host Member 在手机、桌面或网页上输入这个 HTTPS 地址、用户名和密码即可登录，邀请里也会列出该地址。地址会在公网上可被发现，任何人都可以尝试密码；这条连接有独立的登录限流，不会拖慢其他连接上的登录：经它每分钟最多尝试 20 次，每个用户名每分钟 5 次，因此多次猜错可能让某个用户名短时间内无法凭地址登录。大量未认证的连接可能短暂延迟新的凭地址登录，但不会断开已登录的设备。关闭后这些连接会再次断开。替换连接会关闭此设置。入口源端口同时在局域网监听时不能开启，因为从代理到 Host 的这一段会以明文 HTTP 经过局域网。CLI：`tobs private-route allow-address-sign-in custom --confirm` 和 `tobs private-route deny-address-sign-in custom --confirm`。
 
 ## 验证与维护
 

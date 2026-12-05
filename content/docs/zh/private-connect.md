@@ -4,7 +4,7 @@
   "description": "Named Tunnel、自带 HTTPS 入口或 Docker Relay，含 agent 提示词。",
   "order": 17,
   "source": "docs/private-connect.zh.md",
-  "sourceRevision": "0b621488c588d1448c7bd3a0f23e40a1ab254057"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
@@ -33,13 +33,13 @@ Control Rail、Bot 设置和可跳过的新手手机步骤都打开同一个连�
 
 新版手机在同一 Host 身份下保存两个明确授权的私有地址，旧版手机使用邀请里的主地址。Quick Tunnel 重启后地址可能变化，重新扫码可替换保存的地址，不会新增一个 Host。某条连接停止或失败时，另一条已验证的连接仍可配对。私有连接不会自动学习官方服务的回退地址。
 
-Docker 中继仍是独立且互斥的私有部署方式，迁移时必须保留所有者凭据和数据卷，不提供通用重置操作。升级已有 Host 前，请备份受保护的完整 Profile 和凭据；旧软件包无法读取双连接凭据格式，降级必须恢复匹配的备份。见[迁移与回滚](https://github.com/BotHarness/DeepSeekBot/blob/main/docs/adr/0333-bounded-private-route-coexistence.md)和 [CLI 连接命令](https://github.com/BotHarness/BotHarness/blob/main/docs/bot-cli.zh.md#独立管理私有连接)。
+Docker 中继仍是独立且互斥的私有部署方式，迁移时必须保留所有者凭据和数据卷，不提供通用重置操作。升级已有 Host 前，请备份受保护的完整 Profile 和凭据；旧软件包无法读取双连接凭据格式，降级必须恢复匹配的备份。见[迁移与回滚](https://github.com/BotHarness/DeepSeekBot/blob/main/docs/decisions/connections.md#adr-0333)和 [CLI 连接命令](https://github.com/BotHarness/BotHarness/blob/main/docs/bot-cli.zh.md#独立管理私有连接)。
 
 Tailscale 要求手机和电脑位于可互访的同一 tailnet。iOS 和 Android 通常只能同时运行一个 VPN，开启 Tailscale 可能中断其他 VPN，详见 [Tailscale 官方说明](https://tailscale.com/docs/reference/faq/other-vpns)。局域网要求网络可达；HTTPS 入口要求 DNS、双方信任的证书、WebSocket 转发及 Host 检查通过后才显示配对码。失败时提供 DNS、证书或转发的下一步操作，不关闭证书验证，也不自动切换官方服务。
 
 ## 开启
 
-打开 **手机 App → 开始配对 → Quick Tunnel（免登录）**，阅读临时地址说明，再点击 **创建免费临时地址**。仅打开对话框不会启动隧道；其他部署方式可展开选择。Bot 设置中的「连接」打开同一个对话框。
+打开 **手机 App → 开始配对 → Quick Tunnel（免登录）**，阅读临时地址说明，再点击 **创建免费临时地址**。仅打开对话框不会启动隧道；其他部署方式可展开选择。Bot 设置中的「连接与设备」打开同一个对话框。
 
 - **临时地址（Quick Tunnel）**。免费，不需要 Cloudflare 账号。只有通过公网地址确实连到这台电脑后，才会提供配对码。隧道每次重启（电脑重启、断网、关掉再打开）地址都会变。重启后连接会自动恢复，但用旧地址配对的手机需要扫描新的配对码，设置页会提示。重新扫码会更新同一个已认证 Host 的地址，有效的已有设备授权无需重复批准；已撤销的设备仍需重新授权。Cloudflare 说明 Quick Tunnel 仅用于测试，不保证在线。
 - **固定地址（自己的 Cloudflare Tunnel）**。在自己的 Cloudflare 账号中创建 Tunnel，复制连接器令牌，并在该账号的域名上添加公共主机名。保存主机名和令牌后，把该主机名的服务指向页面显示的 `http://127.0.0.1:<端口>`。重启后地址不变。2026-11-09 实测：未绑付款方式的免费账号可以创建 Tunnel；固定主机名仍需要该账号下有域名。2026-11-09 用免费套餐的域名端到端实测：配对、收到真实回复；`cloudflared` 重启后地址不变，手机无需新配对码即可继续使用。
@@ -51,9 +51,28 @@ Host 不会改用官方中继。公网检查失败时，页面会显示原因代
 
 CLI：`tobs private-tunnel-enable --quick --confirm`、`tobs private-tunnel-enable --hostname <主机名> --token-stdin --confirm`（通过 stdin 传入令牌）和 `tobs private-tunnel-disable --confirm`。`tobs devices` 会显示 `privateTunnel` 状态。
 
+## 公网直连
+
+Tobs Host 运行在具有公网 IP 的 Linux 机器上时，在 **连接 → 添加连接 → 高级方式 → 公网直连** 选择 **启用公网直连**。请在云安全组和系统防火墙中放行入站 TCP 443，并确保端口空闲。证书通过 443 上的 TLS-ALPN-01 自动签发，80 可以保持关闭。Host 自动选择一个公网 IP；在容器或 NAT 后可通过 AWS Check IP 查询出口公网 IPv4。
+
+- 非 root 的 Linux 服务可以给安装的 `tobs-relay` 授予 `CAP_NET_BIND_SERVICE`。升级替换二进制后，需重新授予文件能力。
+- Docker 部署需映射 `443:443/tcp`，并将容器的非特权端口下限设为 443 或更低，或配置绑定端口所需的能力。保留 Host Profile 以保存证书和设备授权，管理端口仅供私网访问。
+- Host 的 Web 服务必须在其配置的端口接受来自 `127.0.0.1` 的连接。监听 `127.0.0.1` 或 `0.0.0.0` 均可。若只监听非回环地址，设备线路将无法访问该服务。
+- 如需使用自己的域名，把公网 DNS 记录指向 VPS 后运行 `tobs private-direct-enable --hostname <域名> --confirm`。请使用仅 DNS 解析，让证书验证直达 TCP 443。
+
+检查通过后显示手机配对码。扫码、比对 Host 指纹，再批准对应手机。停止会暂停该线路，恢复会重新检查，移除会忘记线路配置。Host 重启后会恢复已启用的线路。公网 IP 变化后请重新扫码。若需阻止手机通过任何线路访问，请单独撤销设备授权。
+
 ## 高级：Docker 私有中继
 
 服务器部署、多电脑独立认领、验证、恢复和 agent 提示词见 [Docker 私有 Relay](/zh/docs/private-relay/)。第三方实现见[中继标准](/zh/docs/private-relay-standard/)。
+
+## 手机直连
+
+身份验证通过后，手机可以尝试建立 WebRTC 数据通道。通道建立后，支持的流量可以直达 Host。直连失败时，流量继续走所选连接。
+
+使用 Docker 私有中继或自有 HTTPS 入口时，默认只用本地网络地址尝试直连，无需 STUN 服务器。官方 Tobs Connect 和内置的 Quick Tunnel、Named Tunnel 继续使用 Cloudflare 和 Google 的 STUN 服务发现地址。
+
+在 Host 上运行 `deepseekbot private-peer disable --confirm`，可让自托管流量始终走所选连接。用 `private-peer set-stun stun:ice.example.net:3478 --confirm` 启用自己的 STUN 服务，或用 `private-peer clear-stun --confirm` 恢复只用本地地址尝试直连。重新打开手机 App 后生效。请同时更新 Host 和手机 App，以使用这些默认设置。详见 [CLI 命令](https://github.com/BotHarness/BotHarness/blob/main/docs/bot-cli.zh.md#自托管手机直连设置)。
 
 ## 验证所选连接
 

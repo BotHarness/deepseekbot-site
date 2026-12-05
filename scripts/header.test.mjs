@@ -26,7 +26,7 @@ test('homepages identify Tobs as the new brand while keeping the published insta
   }
 });
 
-test('rendered changelogs preserve every release-summary paragraph in both languages', () => {
+test('rendered changelogs preserve release-summary paragraphs, headings and lists in both languages', () => {
   const cwd = process.cwd();
   const fixture = mkdtempSync(join(tmpdir(), 'site-release-summary-'));
   try {
@@ -37,9 +37,11 @@ test('rendered changelogs preserve every release-summary paragraph in both langu
         lang === 'zh'
           ? '手机与云端仍为开发／UAT；回退前请恢复备份。'
           : 'Mobile and Cloud remain development/UAT; restore the backup before rollback.';
+      const scope = lang === 'zh' ? '发布范围' : 'Release scope';
+      const bullet = lang === 'zh' ? '手机应用独立发布。' : 'Phone apps ship separately.';
       writeFileSync(
         join(fixture, 'content/changelog', `${lang}.md`),
-        `## [Unreleased]\n\nPending.\n\n## [1.4.0] - 2026-10-19\n\n${intro}\n\n${warning}\n\n### Added\n\n- Added Tob.\n`,
+        `## [Unreleased]\n\nPending.\n\n## [1.4.0] - 2026-10-19\n\n${intro}\n\n#### ${scope}\n\n${warning}\n\n<!-- prettier-ignore-start -->\n\n- ${bullet}\n\n<!-- prettier-ignore-end -->\n\n### Added\n\n- Added Tob.\n`,
       );
     }
     process.chdir(fixture);
@@ -58,6 +60,13 @@ test('rendered changelogs preserve every release-summary paragraph in both langu
         ),
       );
       assert.equal([...html.matchAll(/<p class="changelog-summary">/g)].length, 2);
+      assert.ok(html.includes(lang === 'zh' ? '<h3>发布范围</h3>' : '<h3>Release scope</h3>'));
+      assert.ok(
+        html.includes(
+          lang === 'zh' ? '<li>手机应用独立发布。</li>' : '<li>Phone apps ship separately.</li>',
+        ),
+      );
+      assert.ok(!html.includes('prettier-ignore'));
       assert.ok(html.includes('Added Tob.'));
       assert.ok(!html.includes('Pending.'));
       assert.ok(html.includes(`<code>${DESKTOP_PACKAGE}</code>`));

@@ -172,7 +172,7 @@ export function parseLedger(markdown: string): Release[] {
     }));
 }
 
-function inline() {
+function ledgerMarkdown() {
   const md = new Marked({ gfm: true });
   md.use({
     walkTokens(token) {
@@ -184,12 +184,22 @@ function inline() {
       }
     },
     renderer: {
+      heading({ depth, tokens }) {
+        const level = Math.max(3, depth - 1);
+        return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
+      },
+      paragraph({ tokens }) {
+        return `<p class="changelog-summary">${this.parser.parseInline(tokens)}</p>\n`;
+      },
+      html({ text }) {
+        return text.startsWith('<!--') ? '' : escape(text);
+      },
       link({ href: url, tokens }) {
         return `<a href="${escape(url)}" target="_blank" rel="noreferrer">${this.parser.parseInline(tokens)}</a>`;
       },
     },
   });
-  return (text: string) => md.parseInline(text, { async: false }) as string;
+  return md;
 }
 
 const KIND: Record<string, string> = {
@@ -205,7 +215,8 @@ const KIND: Record<string, string> = {
 
 function body(lang: Lang, releases: Release[]) {
   const t = UI[lang];
-  const render = inline();
+  const md = ledgerMarkdown();
+  const render = (text: string) => md.parseInline(text, { async: false });
   return releases
     .map((release, index) => {
       const id = anchor(release);
@@ -223,11 +234,7 @@ function body(lang: Lang, releases: Release[]) {
     index === 0 ? `<span class="changelog-latest">${t.latest}</span>` : ''
   }<span class="changelog-rule" aria-hidden="true"></span><span class="changelog-count">${t.count(entries.length)}</span></summary>
   <div class="changelog-content">
-  ${release.summary
-    .split(/\n\s*\n/)
-    .filter(Boolean)
-    .map((paragraph) => `<p class="changelog-summary">${render(paragraph)}</p>`)
-    .join('\n')}
+  ${md.parse(release.summary, { async: false })}
   ${development ? `<p class="changelog-note">${t.developmentNote}</p>` : ''}
   <ul class="changelog-entries">${entries.join('')}</ul>
   </div>

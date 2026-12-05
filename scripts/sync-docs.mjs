@@ -159,8 +159,8 @@ const editorialBody = (body, slug, lang) => {
           ? /^\*\*公开 npm 产品尚未发布。\*\*.*$/m
           : /^\*\*The public npm product has not been published\.\*\*.*$/m,
         lang === 'zh'
-          ? '**历史验证记录（#823）：** 以下测试包用于当时的源码预览，不是今天的 npm 安装命令。正式版现已发布至 deepseekbot v1.4.1；安装与各能力的版本范围见[接入与可选能力](/docs/capabilities)。已有 #823 验证产物只用于复现对应历史记录。'
-          : '**Historical qualification (#823):** the test packages below belonged to that source preview and are not today’s npm installation commands. The public product is now at deepseekbot v1.4.1; see [Connections and optional tools](/docs/capabilities) for current release and capability scope. Existing #823 artifacts reproduce that historical record only.',
+          ? '**历史验证记录（#823）：** 以下测试包用于当时的源码预览，不是今天的 npm 安装命令。当前安装与各能力的版本范围见[接入与可选能力](/docs/capabilities)。已有 #823 验证产物只用于复现对应历史记录。'
+          : '**Historical qualification (#823):** the test packages below belonged to that source preview and are not today’s npm installation commands. See [Connections and optional tools](/docs/capabilities) for current release and capability scope. Existing #823 artifacts reproduce that historical record only.',
       )
       .replace('<summary>当前源码预览：', '<summary>历史源码预览：')
       .replace('<summary>Current source preview:', '<summary>Historical source preview:');
@@ -169,11 +169,11 @@ const editorialBody = (body, slug, lang) => {
       body
         .replace(
           '**本指南对应已验证的源码预览，不代表 npm 产品已经发布。**',
-          '**历史验证记录（#868；正式版现已发布至 deepseekbot v1.4.1）：**',
+          '**历史验证记录（#868）：**',
         )
         .replace(
           '**This guide documents the qualified source preview, not a published npm release.**',
-          '**Historical qualification (#868; the public product is now at deepseekbot v1.4.1):**',
+          '**Historical qualification (#868):**',
         )
         .replace('本指南涵盖已验证的 **公共频道**', '以下历史资格验证涵盖 **公共频道**')
         .replace(
@@ -216,8 +216,8 @@ for (const page of pages) {
           : `> **Version scope: stable ${reviewedInstallVersion}.** Installation identity and bilingual release notes are synchronized; historical screenshots do not show the current UI.\n\n`
         : page.currentSource
           ? lang === 'zh'
-            ? '> **版本范围：当前源码教程。** 本页同步自当前源码（正式版现已发布至 deepseekbot v1.4.1）；文中的旧测试包版本和 DSH 0.2.0-rc.1 截图属于历史验证记录。正式版与各能力的版本范围见[接入与可选能力](/docs/capabilities)。\n\n'
-            : '> **Version scope: current-source guide.** Synced from current source (the public release is now deepseekbot v1.4.1); older test package versions and DSH 0.2.0-rc.1 screenshots are historical verification records. See [Connections and optional tools](/docs/capabilities) for release and capability scope.\n\n'
+            ? '> **版本范围：当前源码教程。** 本页同步自源码；文中的旧测试包版本和 DSH 0.2.0-rc.1 截图属于历史验证记录。当前正式版见[安装指南](/docs/installation/)，各能力的版本范围见[接入与可选能力](/docs/capabilities)。\n\n'
+            : '> **Version scope: current-source guide.** Synced from source. Older test packages and DSH 0.2.0-rc.1 screenshots are historical verification records. See the [installation guide](/en/docs/installation/) for the current stable release and [Connections and optional tools](/en/docs/capabilities/) for capability scope.\n\n'
           : '';
     writeFileSync(file, `---\n${JSON.stringify(head, null, 2)}\n---\n\n${notice}${body}`);
     for (const match of body.matchAll(

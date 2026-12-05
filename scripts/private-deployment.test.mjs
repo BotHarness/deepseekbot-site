@@ -42,12 +42,30 @@ test('guide links stay on the product site and preserve explicit language change
 test('relay protocol examples are valid JSON and control frames carry explicit values', () => {
   for (const lang of ['zh', 'en']) {
     const source = readFileSync(`content/docs/${lang}/private-relay-standard.md`, 'utf8');
+    const hex = (size) => (lang === 'zh' ? `<${size} 位小写十六进制>` : `<${size} lowercase hex>`);
     const examples = [...source.matchAll(/`(\{[^`]+\})`/g)].map((match) => JSON.parse(match[1]));
     const frames = examples.filter((example) => 'type' in example);
-    assert.ok(frames.length >= 5);
+    assert.deepEqual([...new Set(frames.map((frame) => frame.type))].sort(), [
+      'admissions',
+      'admissions-ack',
+      'close',
+      'data',
+      'open',
+    ]);
     for (const frame of frames) {
-      assert.ok(['open', 'data', 'close'].includes(frame.type));
-      assert.match(frame.id, /^[a-f0-9]{32}$/);
+      if (frame.type === 'admissions') {
+        assert.equal(frame.id, hex(32));
+        assert.deepEqual(
+          frame.entries.map((entry) => entry.hash),
+          [hex(64), hex(64)],
+        );
+        assert.equal(frame.entries[0].expiresAt, undefined);
+        assert.ok(Number.isSafeInteger(frame.entries[1].expiresAt));
+      } else if (frame.type === 'admissions-ack') {
+        assert.equal(frame.id, lang === 'zh' ? '<相同的 id>' : '<same id>');
+      } else {
+        assert.match(frame.id, /^[a-f0-9]{32}$/);
+      }
       if (frame.type === 'data') assert.equal(typeof frame.data, 'string');
     }
   }

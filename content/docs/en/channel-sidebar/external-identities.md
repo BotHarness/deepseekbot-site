@@ -5,11 +5,11 @@
   "order": 9,
   "parent": "channel-sidebar",
   "source": "docs/channel-sidebar/external-identities.md",
-  "sourceRevision": "57745b1cc02225ed754a8b1cf5dbe7d77a176a11"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
-> **Version scope: current-source guide.** Synced from current source (the public release is now deepseekbot v1.4.1); older test package versions and DSH 0.2.0-rc.1 screenshots are historical verification records. See [Connections and optional tools](/docs/capabilities) for release and capability scope.
+> **Version scope: current-source guide.** Synced from source. Older test packages and DSH 0.2.0-rc.1 screenshots are historical verification records. See the [installation guide](/en/docs/installation/) for the current stable release and [Connections and optional tools](/en/docs/capabilities/) for capability scope.
 
 Open **Bot DM → ··· → Channel settings… → External identities**. It lists the external apps bound to this Bot (Lark / Feishu, Slack, Discord, WeChat and so on). An app belongs to exactly one Bot; other Bots cannot borrow it. A Bot can bind several apps, including several of the same platform (for example two Lark apps): each app receives its own DMs and @mentions into the same Inbox, and the Bot replies through the app that received the message. Apps are listed grouped by platform.
 
@@ -22,6 +22,8 @@ The first [official QQ Bot application path](/docs/qq-connection) receives text 
 ![External identities with one row per bound app](/guides/channel-sidebar/18-external-identities-zh.webp)
 
 ## Connection tutorials
+
+The Host Owner can ask a Bot to connect an external messaging account in a private chat. Open the setup card, authorize the account on the form or in **Settings → IM Bots**, then send a test message to the connected Bot. For [QQ groups](/docs/qq-connection), add the authorized QQ bot to the group and @mention it there.
 
 Open **+ Bind app** for direct links to the website tutorials for [Lark / Feishu](/docs/lark-connection), [Slack](/docs/slack-connection) and [WeChat](/docs/wechat-connection). **More platforms** opens this overview, including Discord. Each link has an upper-right arrow and opens in a new tab so the binding dialog stays available. Application creation, permissions and publication instructions live in those tutorials; Channel settings has no separate Lark setup card.
 
@@ -87,6 +89,8 @@ The app starts with a limit of 60 proactive posts per rolling hour. Change that 
 The result distinguishes platform acceptance, a definite refusal and an unknown outcome. For an unknown outcome, inspect the original group and Outbox instead of sending the message again. The first post creates a conversation entry; it does not create a local DM or inbound message.
 
 Closing and reopening the picker retains unresolved requests. If a response was lost, an explicit retry keeps the original request ID; an unknown outcome remains blocked for the same group and message. After a definite result, clicking **Post to group** again is a new requested post. A failed conversation-list refresh does not change an accepted send result.
+
+The rebuilt Lark slice passed a fresh-group first post and a blocked zero-send check on 2026-10-13; the same qualified Provider `.20` is published on `next` and its downloaded archive is byte-identical to the accepted package. This capability does not establish QQ proactive permission or own Echo.
 
 ## Edit, reconnect or unbind
 

@@ -1,4 +1,5 @@
 import type { Lang } from './content';
+import { VERSION } from './installRelease.ts';
 
 export const HERO_COPY = {
   zh: {
@@ -11,9 +12,10 @@ export const HERO_COPY = {
     copied: '安装指令已复制',
     failed: '复制失败，请重试或使用手动安装。',
     manual: '手动安装 →',
-    mobile: '手机下载',
-    ios: 'iOS',
-    android: 'Android',
+    release: `v${VERSION} 已发布 · 更新日志 →`,
+    mobile: '手机应用发布状态',
+    ios: 'iOS · TestFlight',
+    android: 'Android · 审核中',
     interactive: 'Tobs · 交互演示',
     introPrompt: '帮我整理定价页的更新，交给 Nova 发布。',
     introReply: '更新已整理好，Nova 准备发布。',
@@ -60,9 +62,10 @@ export const HERO_COPY = {
     copied: 'Setup prompt copied',
     failed: 'Couldn’t copy. Try again or install manually.',
     manual: 'Install manually →',
-    mobile: 'Mobile downloads',
-    ios: 'iOS',
-    android: 'Android',
+    release: `v${VERSION} is out · Changelog →`,
+    mobile: 'Mobile app availability',
+    ios: 'iOS · TestFlight',
+    android: 'Android · In review',
     interactive: 'Tobs · Interactive demo',
     introPrompt: 'Summarize the pricing page changes and ask Nova to publish them.',
     introReply: 'The changes are ready. Nova can publish them next.',
