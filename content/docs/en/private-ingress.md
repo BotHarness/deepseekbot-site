@@ -5,7 +5,7 @@
   "order": 2,
   "parent": "private-connect",
   "source": "docs/private-ingress.md",
-  "sourceRevision": "0b621488c588d1448c7bd3a0f23e40a1ab254057"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
@@ -30,7 +30,7 @@ Everything else may stay blocked; Tobs answers 404 to any other path on that por
 
 ## Turn it on
 
-Bot settings → Connections → Add connection → Connect your phone to this computer → App installed, start connecting → Advanced methods → **Your own proxy or tunnel**. Enter the HTTPS address and choose **Save and check**. The page shows the local port to forward to. By default that port listens on `127.0.0.1`, so the proxy must run on the same computer; turn on **Accept forwarding from other LAN machines** when the proxy runs elsewhere on your LAN.
+Bot settings → Connections & devices → Add connection → Connect your phone to this computer → App installed, start connecting → Advanced methods → **Your own proxy or tunnel**. Enter the HTTPS address and choose **Save and check**. The page shows the local port to forward to. By default that port listens on `127.0.0.1`, so the proxy must run on the same computer; turn on **Accept forwarding from other LAN machines** when the proxy runs elsewhere on your LAN.
 
 CLI: `tobs private-ingress-enable --origin https://bot.example.com --confirm` (add `--lan` for a proxy on another machine), `tobs devices` for status (`privateTunnel.originPort` is the port to forward to), and `tobs private-ingress-disable --confirm`.
 
@@ -99,6 +99,10 @@ Set up my existing Tobs Host through my own HTTPS proxy/tunnel. Read https://tob
 6. Report resources changed, actual checks and the remaining steps. Provide restart and rollback limited to this configuration; preserve the Host Profile, other proxy routes, certificates and device grants.
 ```
 
+## Let Host Members sign in by address
+
+By default only paired devices can use this route. In Team mode, the Host Owner can open **Connection details** on the connected route and turn on **Allow sign-in by address**. Host Members can then type this HTTPS address with their username and password on phone, Desktop or Web, and invitations list it. The address becomes discoverable on the public internet and anyone can try a password; this route has its own sign-in rate limit, so it never slows sign-in on your other routes: at most 20 attempts a minute through it and 5 a minute per username. Repeated wrong guesses can therefore briefly block one username from signing in by address. Many unauthenticated connections can briefly delay new sign-ins by address, but never disconnect devices already signed in. Turning it off closes those connections again. Replacing the route turns it off. It is unavailable while the ingress origin also listens on your local network, because the hop from your proxy to the Host would then be plain HTTP on that network. CLI: `tobs private-route allow-address-sign-in custom --confirm` and `tobs private-route deny-address-sign-in custom --confirm`.
+
 ## Verify and maintain
 
 Complete [route verification](/en/docs/private-connect/#verify-the-selected-route) through the chosen HTTPS origin, not a localhost shortcut. For an internal-only origin, test from the phone on the intended internal network with internal DNS and trusted certificates; external Wi-Fi/cellular is not a requirement. Bot model connectivity is a separate dependency. Record the configured upstream port so proxy reloads/restarts keep using it. Retain the previous proxy configuration for rollback. On versions with per-route controls, Stop preserves configuration; removing an ingress does not revoke the phone. Remove only its proxy rules/DNS after checking ownership; do not stop shared nginx/Caddy services to retire one route.
@@ -110,7 +114,7 @@ Use your own proxy with an internal name such as `https://bot.corp.internal`. No
 - **Internal DNS.** The name must resolve to the proxy for both the phone and this computer, for example through your company DNS or mDNS (`computer-name.local`).
 - **Certificate trust.** Issue the proxy certificate from your company CA and install that CA as trusted on the phones and on this computer through device management (MDM). Tobs only accepts certificates the operating system already trusts. It never imports a CA itself and never skips certificate checks.
 - **What you see if trust is missing.** This computer's check reports `tls` when the computer does not trust the certificate. The phone refuses pairing with "This phone does not trust the certificate…" and code `socket-tls`.
-- **When to use same-Wi-Fi instead.** If the phones join the same Wi-Fi as this computer, the encrypted local network mode (Settings → Connections → Manage → local access) needs no certificate, DNS or proxy and is the simplest choice.
+- **When to use same-Wi-Fi instead.** If the phones join the same Wi-Fi as this computer, the encrypted local network mode (Settings → Connections & devices → Manage → local access) needs no certificate, DNS or proxy and is the simplest choice.
 
 Verified 2026-11-09 on an iOS 27 Simulator with a test company CA: refusal without the CA, then pairing, a real reply and revocation over an mDNS `.local` name with the CA installed. Android is not yet verified.
 

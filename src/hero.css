@@ -172,7 +172,7 @@
   border-width: 3px;
 }
 .setup-button:hover,
-.beta-button:hover {
+a.beta-button:hover {
   translate: 0 -1px;
 }
 .beta-button {
@@ -186,7 +186,7 @@ a.beta-button {
   background: var(--mobile-ios);
 }
 .beta-button--android {
-  background: var(--mobile-android);
+  cursor: default;
 }
 .mobile-beta {
   display: flex;

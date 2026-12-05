@@ -5,7 +5,7 @@
   "order": 7,
   "parent": "channel-sidebar",
   "source": "docs/channel-sidebar/groups.md",
-  "sourceRevision": "57745b1cc02225ed754a8b1cf5dbe7d77a176a11"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
@@ -25,7 +25,7 @@ The **Work** tab lists the Assignments this group asked its Bots for, newest fir
 
 Open the **Members** tab (or expand **Members** in the narrow overlay) to see the Human, participating PersonaBots and the creator marker when present. Click a Bot to open its DM. Its **…** menu offers **Open DM**, **Message attention settings**, and **Remove from group**; removal asks for confirmation.
 
-Click **Invite member** beside the entry title to search for an available Bot and send an invitation. Already-present, paused, or pending-invitation Bots are excluded. The Profile’s **Auto-accept Group invitations** setting determines the result: when enabled an invitation can be accepted immediately; otherwise wait for the Bot to accept or decline. A pending invitation is not membership: check both its result and the actual member list.
+Click **Invite a Bot** beside the entry title to search for an available Bot and send an invitation. In Team mode, people who may add members to the Channel also see **Add people**: pick a member and they get access at once, even to a private Channel. Already-present, paused, or pending-invitation Bots are excluded. The Profile’s **Auto-accept Group invitations** setting determines the result: when enabled an invitation can be accepted immediately; otherwise wait for the Bot to accept or decline. A pending invitation is not membership: check both its result and the actual member list.
 
 The **Invitations and join requests** control lists pending and historical records. You can cancel a pending invitation and approve or reject a pending join request. Check the member list afterwards to confirm the resulting membership.
 
@@ -51,6 +51,6 @@ For a digest, set **Message count** and **Maximum wait (seconds)**, then use **S
 
 Open **Channel settings… → Group management** to change the group name and click **Save**, or choose a PNG/JPEG/WebP avatar and complete the crop/save flow. Removing an uploaded avatar restores the fallback group image.
 
-**More Group management actions → Disband group** opens a confirmation prompt. Disbanding removes members' access to this group; hiding a roster entry or closing the sidebar does not disband it.
+**More Group management actions → Disband group** opens a confirmation. Disbanding deletes the group with its messages and files and cannot be undone; Bot Memory, Workspace files and messages shared with another conversation stay. Hiding a roster entry or closing the sidebar does not disband it. The tutorial demonstrates the management interface without removing members or disbanding the example group.
 
 Related: [Display and layout](/docs/channel-sidebar/display), [sidebar overview](/docs/channel-sidebar).

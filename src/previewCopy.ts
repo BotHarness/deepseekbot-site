@@ -62,7 +62,7 @@ export const PREVIEW_COPY = {
     openMarketplace: '浏览 Bot 市场',
     teamTitle: '团队模式（Team mode）',
     teamBody:
-      '一台 Host 服务一个小团队。Owner 主动开启试用并邀请成员，各自用自己的账号登录。Owner 和获授权的 Admin 管理成员与角色，成员按权限私聊，在共享 Channel 里和同事、Bot 协作。适用范围为通过 Bot 执行隔离检查的 Linux Host。',
+      '一台 Host 服务一个小团队。Owner 在 Team 工作台开启团队模式并邀请成员，各自用自己的账号登录。Owner 和获授权的 Admin 管理成员与角色，成员按权限私聊，在共享 Channel 里和同事、Bot 协作。成员 Bot 的命令隔离需要通过检查的 Linux Host，其他环境只供试用。',
     modelsTitle: '在一个 Model Picker 里选模型',
     modelsBody:
       '桌面选择器列出通过 DSH 配置的 API 模型，以及本机已登录的订阅引擎。分别设置 Bot 的主模型和任务模型，也可以用 Model Preset 一次应用两项。手机可在 Bot 资料页设置 Host 的 API 模型。',
@@ -71,13 +71,13 @@ export const PREVIEW_COPY = {
       '在自己的电脑安装 Codex 或 Claude Code，通过对应 CLI 的官方流程为 Tobs 使用的独立配置登录。选择 Codex 会使用该 ChatGPT 订阅的可用额度，选择 Claude Code 会使用该 Claude 订阅的可用额度。订阅引擎仅面向本机 Host。',
     acpTitle: 'ACP 能接入其他 Agent 吗？',
     acpBody:
-      'ACP（Agent Client Protocol）让客户端把任务交给外部 Agent，并接收执行结果。Tobs 的通用 ACP 引擎接入仍在规划中。Tobs 的订阅引擎使用专用适配，Codex 走 app-server，Claude Code 走 Agent SDK。',
+      'ACP（Agent Client Protocol）让客户端把任务交给外部 Agent，并接收执行结果。Tobs 1.8.0 不支持通用 ACP 引擎接入。Tobs 的订阅引擎使用专用适配，Codex 走 app-server，Claude Code 走 Agent SDK。',
     sessionsTitle: '查看与跟进 Session',
     sessionsBody: '从消息打开 Session，查看目标、进度和工具输出，也可以直接发消息跟进这项任务。',
     teamQuestion: '团队模式适用于哪些 Host？',
     engineQuestion: '可以用 ChatGPT 或 Claude 的订阅额度吗？',
     sessionsQuestion: '在哪里查看 Bot 的执行过程？',
-    teamScope: 'Linux Host · 团队试用',
+    teamScope: 'Linux Host · 团队模式',
     members: '成员',
     mobileSettings: {
       account: '个人资料',
@@ -193,7 +193,7 @@ export const PREVIEW_COPY = {
     localInstruction: '检查研究项目的改动，汇报检查结果。',
     localResult: '改动已检查，未发现空白符问题。',
     teamAnswer:
-      '试用以具备 Bot 执行隔离且通过验收的 Linux Host 为范围，由 Owner 主动开启。成员用 Host 分配的账号登录。在共享频道里能看到哪些人、Bot 和消息，取决于各自的权限。',
+      'Owner 主动开启团队模式。成员 Bot 的命令隔离需要通过检查的 Linux Host，其他环境只供试用。成员用 Host 分配的账号登录。在共享频道里能看到哪些人、Bot 和消息，取决于各自的权限。',
     engineAnswer:
       '在自己的电脑上运行 deepseekbot engine login codex 或 deepseekbot engine login claude，按官方流程在 Tobs 使用的独立配置中登录，再从 Bot 的 Model Picker 选择对应的订阅来源。可选模型和额度由你的账号决定。云端和 VPS Host 使用配置好的 API 模型。',
     sessionsAnswer:
@@ -213,7 +213,7 @@ export const PREVIEW_COPY = {
     openMarketplace: 'Browse marketplace',
     teamTitle: 'Team mode',
     teamBody:
-      'One Host serves a small team. The Owner opts in and invites people to sign in with their own accounts. The Owner and authorized Admins manage members and roles. Members can message each other and work with Bots in shared Channels according to their permissions. Team mode is available on Linux Hosts that pass Bot execution isolation checks.',
+      'One Host serves a small team. The Owner turns on Team mode in the Team workbench and invites people to sign in with their own accounts. The Owner and authorized Admins manage members and roles. Members can message each other and work with Bots in shared Channels according to their permissions. Member Bot command isolation requires a Linux Host that passes isolation checks. Other environments are trial-only.',
     modelsTitle: 'One Model Picker',
     modelsBody:
       'The desktop picker shows API models configured in DSH alongside signed-in local Subscription Engines. Set a Bot’s main and task models, or apply both with a Model Preset. On mobile, open the Bot’s Profile Settings to choose from the Host’s API catalog.',
@@ -222,14 +222,14 @@ export const PREVIEW_COPY = {
       'Install Codex or Claude Code on your own computer and use its official CLI sign-in for the separate configuration Tobs uses. Codex draws from your eligible ChatGPT plan’s quota and Claude Code draws from your eligible Claude plan’s quota. Subscription Engines are for local Hosts.',
     acpTitle: 'Can I connect other agents with ACP?',
     acpBody:
-      'ACP (Agent Client Protocol) lets a client delegate work to an external agent and receive its results. Tobs plans generic ACP engine support for a later phase. Tobs subscription engines use dedicated adapters, with Codex on app-server and Claude Code on the Agent SDK.',
+      'ACP (Agent Client Protocol) lets a client delegate work to an external agent and receive its results. Tobs 1.8.0 does not support generic ACP engines. Tobs subscription engines use dedicated adapters, with Codex on app-server and Claude Code on the Agent SDK.',
     sessionsTitle: 'Follow and steer a Session',
     sessionsBody:
       'Open a Session from a message to see its goal, progress, and tool output, or send a follow-up to that task.',
     teamQuestion: 'Which Hosts can use Team mode?',
     engineQuestion: 'Can I use my ChatGPT or Claude subscription?',
     sessionsQuestion: 'Where can I see how a Bot did its work?',
-    teamScope: 'Linux Host · Team trial',
+    teamScope: 'Linux Host · Team mode',
     members: 'Members',
     mobileSettings: {
       account: 'Profile',
@@ -347,7 +347,7 @@ export const PREVIEW_COPY = {
     localInstruction: 'Review the research project changes and report your findings.',
     localResult: 'Review complete. The changes passed the whitespace check.',
     teamAnswer:
-      'The Owner opts in on a Linux Host that has passed Bot execution isolation checks. Members sign in with accounts on that Host. Permissions determine which people, Bots and messages they can access in shared Channels.',
+      'The Owner turns on Team mode. Member Bot command isolation requires a Linux Host that passes isolation checks. Other environments are trial-only. Members sign in with accounts on that Host. Permissions determine which people, Bots and messages they can access in shared Channels.',
     engineAnswer:
       'On your own computer, run deepseekbot engine login codex or deepseekbot engine login claude. Follow the official sign-in flow for the separate configuration Tobs uses, then select that subscription source in the Bot’s Model Picker. Your account determines the available models and quota. Cloud and VPS Hosts use configured API models.',
     sessionsAnswer:

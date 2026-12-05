@@ -65,11 +65,11 @@ test('localized prompts distinguish permission, verification and optional follow
   assert.match(en, /ordinary npm dsh CLI cannot manage the Desktop Profile/);
 });
 
-test('mobile follow-up is opt-in and supplies store links, Android contacts and pairing paths in both languages', () => {
+test('mobile follow-up is opt-in and supplies TestFlight, Android review status and pairing paths', () => {
   for (const lang of ['zh', 'en']) {
     const prompt = setupPrompt(lang);
     assert.ok(prompt.includes(TESTFLIGHT_URL));
-    assert.ok(prompt.includes(GOOGLE_PLAY_URL));
+    assert.ok(!prompt.includes(GOOGLE_PLAY_URL));
     assert.ok(prompt.includes(COMMUNITY_LINKS.discord));
     assert.ok(prompt.includes(QQ_GROUP));
     assert.ok(
@@ -85,9 +85,11 @@ test('mobile follow-up is opt-in and supplies store links, Android contacts and 
     assert.ok(mobileFollowUp > desktopComplete);
   }
   assert.match(setupPrompt('en'), /If I decline, stop after desktop setup/);
+  assert.match(setupPrompt('en'), /in Google Play review/);
   assert.match(setupPrompt('en'), /wait for my explicit permission/);
   assert.match(setupPrompt('en'), /Do not claim to have sent an invitation/);
   assert.match(setupPrompt('zh'), /如果不需要，在桌面安装完成处结束/);
+  assert.match(setupPrompt('zh'), /正在 Google Play 审核/);
   assert.match(setupPrompt('zh'), /等我明确同意/);
   assert.match(setupPrompt('zh'), /不要声称自己已经发送邀请/);
 });

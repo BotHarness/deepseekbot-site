@@ -5,7 +5,7 @@
   "order": 1,
   "parent": "private-connect",
   "source": "docs/private-named-tunnel.md",
-  "sourceRevision": "0b621488c588d1448c7bd3a0f23e40a1ab254057"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
@@ -24,7 +24,7 @@ Use the current [Cloudflare dashboard guide](https://developers.cloudflare.com/c
 ## Configure the fixed address
 
 1. In Cloudflare One, open **Networks → Connectors → Cloudflare Tunnels** (dashboard labels can change). Create a Cloudflared Tunnel. Keep its connector token private.
-2. Open **Bot settings → Connections → Add connection → Connect your phone to this computer → App installed, start connecting → Advanced methods → Fixed Cloudflare Tunnel**. Older versions show **Private connection → Fixed address**.
+2. Open **Bot settings → Connections & devices → Add connection → Connect your phone to this computer → App installed, start connecting → Advanced methods → Fixed Cloudflare Tunnel**. Older versions show **Private connection → Fixed address**.
 3. Enter only the hostname, for example `bot.example.com`, and enter the connector token in the protected field. Save and note Tobs's gateway-only port. The public check may fail until the next step.
 4. In that Tunnel's **Published application routes** (formerly Public Hostname), route the hostname to HTTP service `http://127.0.0.1:PORT`, replacing `PORT` with Tobs's exact port. The connector runs on the Host, so loopback refers to the Host. Never forward the DSH web/admin port.
 5. Wait for Tobs's public check to pass, show the phone pairing code, and complete [route verification](/en/docs/private-connect/#verify-the-selected-route).
@@ -58,6 +58,10 @@ Configure my existing Tobs Host with my own Cloudflare Named Tunnel. Read https:
 5. Let me scan locally, compare the Host fingerprint and approve the exact phone key. Keep pairing material out of chat. Verify a real Bot reply on mobile data/outside Wi-Fi and, when authorized, a connector restart on the same hostname. A health check/process alone is not completion.
 6. Report changed resources, actual results and pending phone/network steps. Provide recovery and removal instructions limited to this Tunnel/DNS route. Preserve the Profile and unrelated resources; phone revocation is separate from tunnel removal.
 ```
+
+## Let Host Members sign in by address
+
+By default only paired devices can use this route. In Team mode, the Host Owner can open **Connection details** on the connected route and turn on **Allow sign-in by address**. Host Members can then type this HTTPS address with their username and password on phone, Desktop or Web, and invitations list it. The address becomes discoverable on the public internet and anyone can try a password; this route has its own sign-in rate limit, so it never slows sign-in on your other routes: at most 20 attempts a minute through it and 5 a minute per username. Repeated wrong guesses can therefore briefly block one username from signing in by address. Many unauthenticated connections can briefly delay new sign-ins by address, but never disconnect devices already signed in. Turning it off closes those connections again. Replacing the route turns it off. CLI: `tobs private-route allow-address-sign-in custom --confirm` and `tobs private-route deny-address-sign-in custom --confirm`.
 
 ## Recovery and removal
 

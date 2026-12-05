@@ -5,11 +5,11 @@
   "order": 9,
   "parent": "channel-sidebar",
   "source": "docs/channel-sidebar/external-identities.zh.md",
-  "sourceRevision": "57745b1cc02225ed754a8b1cf5dbe7d77a176a11"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
-> **版本范围：当前源码教程。** 本页同步自当前源码（正式版现已发布至 deepseekbot v1.4.1）；文中的旧测试包版本和 DSH 0.2.0-rc.1 截图属于历史验证记录。正式版与各能力的版本范围见[接入与可选能力](/docs/capabilities)。
+> **版本范围：当前源码教程。** 本页同步自源码；文中的旧测试包版本和 DSH 0.2.0-rc.1 截图属于历史验证记录。当前正式版见[安装指南](/docs/installation/)，各能力的版本范围见[接入与可选能力](/docs/capabilities)。
 
 首个 [官方 QQ Bot 应用接入路径](/zh/docs/qq-connection) 接收群里的文字 @ 提及并在原群回复；就绪状态指群提及接收。QQ 私聊、普通群消息和媒体另需对应能力，被动答复受平台五分钟窗口约束。
 
@@ -22,6 +22,8 @@ Slack 和 Discord 同样适用：私聊应用、或在它所在的频道里 @ �
 ![外部身份，每个已绑定应用一行](/guides/channel-sidebar/18-external-identities-zh.webp)
 
 ## 连接教程
+
+Host 所有者可以在私聊中请 Bot 连接外部 IM 账号。打开连接卡片，在表单或 **设置 → IM 机器人** 中完成授权，再向已连接的 Bot 发一条测试消息。连接 [QQ 群](/zh/docs/qq-connection) 时，把已授权的 QQ 机器人加入目标群并在群里 @它。
 
 点击 **+ 绑定应用**，弹窗提供官网 [Lark / 飞书](/zh/docs/lark-connection)、[Slack](/zh/docs/slack-connection) 和 [微信](/zh/docs/wechat-connection) 教程的直达链接。**更多平台** 打开本页，包含 Discord 的接入与绑定说明。每个链接末尾都有右上箭头，教程在新标签页打开，绑定弹窗保留。应用创建、权限和发布等详细步骤放在官网教程中，频道设置中不再单独提供 Lark 配置引导卡片。
 
@@ -87,6 +89,8 @@ Slack 和 Discord 同样适用：私聊应用、或在它所在的频道里 @ �
 结果区分平台接受、明确拒绝与未知结果。结果未知时，请检查原群与 Outbox，不要再次发送同一消息。首次发帖创建会话条目，不创建本地 DM 或入站消息。
 
 关闭并重开选择器会保留未决请求。响应丢失时，显式重试仍使用原请求 ID；同一群和消息的未知结果仍禁止再次发送。收到明确结果后，再点 **主动发送** 才是一次新请求。会话列表刷新失败不会改变已经收到的接受结果。
+
+重建后的 Lark 切片已于 2026-10-13 通过新群首次发帖及屏蔽零发送检查，同一合格 Provider `.20` 已发布到 `next`，下载归档与验收包字节一致。该能力不证明 QQ 主动发送权限或 own Echo。
 
 ## 编辑、重新连接或解绑
 

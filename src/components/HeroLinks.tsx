@@ -2,7 +2,7 @@ import { Tooltip } from '@astryxdesign/core/Tooltip';
 import { useEffect, useState } from 'react';
 import { track } from '../analytics';
 import { copyText } from '../clipboard';
-import type { Lang } from '../content';
+import { COPY, type Lang } from '../content';
 import { HERO_COPY } from '../heroCopy';
 import { setupPrompt } from '../setupPrompt';
 import { MobileBeta } from './MobileBeta';
@@ -53,6 +53,9 @@ export function HeroLinks({ lang }: { lang: Lang }) {
       <MobileBeta lang={lang} placement="hero" />
       <a className="hero-manual" href="#install">
         {t.manual}
+      </a>
+      <a className="hero-manual" href={COPY[lang].features.release.href}>
+        {t.release}
       </a>
       <HeaderCommunity lang={lang} placement="hero" />
     </div>

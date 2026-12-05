@@ -4,7 +4,7 @@
   "description": "Install Tailscale, publish DSH on your tailnet and pair the phone app by QR code.",
   "order": 16,
   "source": "docs/mobile-pairing.md",
-  "sourceRevision": "0b621488c588d1448c7bd3a0f23e40a1ab254057"
+  "sourceRevision": "18d58f61a8dd27befe97918577e532abae7e984d"
 }
 ---
 
@@ -145,7 +145,7 @@ Tailscale connects directly or through its own relays on most networks. If the n
 
 - A paired phone has the same authority as you on the computer, so pair only your own devices.
 - The phone keeps its credential only in the system keychain (iOS Keychain / Android Keystore); the computer keeps only its hash.
-- DSH itself still listens on the local address only. Phone requests go through the DeepSeekBot device gateway and can be revoked at any time. Details: [ADR-0199](/dev/adr/0199-paired-devices-reach-the-host-through-a-same-listener-device-gateway).
+- DSH itself still listens on the local address only. Phone requests go through the DeepSeekBot device gateway and can be revoked at any time. Details: [ADR-0199](https://github.com/BotHarness/BotHarness/blob/main/docs/decisions/connections.md#adr-0199).
 
 ## Manage linked computers
 

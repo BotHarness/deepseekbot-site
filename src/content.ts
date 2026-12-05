@@ -299,7 +299,7 @@ const zh: Copy = {
       noDsh: '还没有 DSH？',
       getDsh: '先去 DeepSeek 官网下载 DeepSeek Harness',
       desktopHint: `请先使用 DSH ${DSH_VERSION}。复制这个 npm 包名，到「插件 → 添加插件」里粘贴，点「安装」。`,
-      cliHint: `推荐 DSH ${DSH_VERSION}，也已验证 0.2.0-rc.2。在终端运行这一行，装好后用 dsh web 打开。`,
+      cliHint: `推荐 DSH ${DSH_VERSION}。在终端运行这一行，装好后用 dsh web 打开。`,
     },
     qqCopied: '已复制群号',
     qqFailed: `复制失败，QQ 群号是 ${QQ_GROUP}，请手动复制。`,
@@ -325,9 +325,9 @@ const zh: Copy = {
   features: {
     kicker: '能力',
     title: '每个 Bot 都是一位同事',
-    lead: `v${VERSION} 已发布：与 Bot 通话，在支持的平台分享屏幕或摄像头；搜索手机上已保存的聊天，查看 Bot 发来的图表与丰富文档。`,
+    lead: `v${VERSION} 已发布，带来 Team mode、本机订阅引擎和按环境划分的设置，并修复了 QQ 热修版升级和重启后的限时问题恢复。`,
     release: {
-      text: '实时通话需要支持的 Mac/Windows Host，通过局域网或 Tailscale 连接。手机应用单独发布。',
+      text: '升级前请备份原 Profile。iOS 测试版通过 TestFlight 提供，Android 版正在 Google Play 审核。',
       label: `查看 ${VERSION} 更新日志`,
       href: `/changelog/#v${VERSION}`,
     },
@@ -366,8 +366,8 @@ const zh: Copy = {
         icon: 'present',
         demo: 'mobile',
         title: '手机 App',
-        body: '扫码把手机和电脑上的 Host 配对，电脑重启后依然有效，也能随时撤销。在手机上和 Bot 私聊、进群聊，回复以 Markdown 流式显示；请求和回复会推送通知，工具审批在通知里就能处理。还能实时查看 Bot 的浏览器和电脑并接管，在 Bot 资料里看用量、Memory 活动、定时任务和模型。iOS 与 Android 都是原生界面。Android 可直接从 Google Play 安装，iOS 测试版通过 TestFlight 安装。',
-        cta: { label: '下载手机 App', href: '#install' },
+        body: '扫码把手机和电脑上的 Host 配对，电脑重启后依然有效，也能随时撤销。在手机上和 Bot 私聊、进群聊，回复以 Markdown 流式显示；请求和回复会推送通知，工具审批在通知里就能处理。还能实时查看 Bot 的浏览器和电脑并接管，在 Bot 资料里看用量、Memory 活动、定时任务和模型。iOS 与 Android 都是原生界面。iOS 测试版可通过 TestFlight 安装，Android 版正在 Google Play 审核。',
+        cta: { label: '查看手机应用发布状态', href: '#install' },
       },
       {
         icon: 'subagent',
@@ -798,7 +798,7 @@ const en: Copy = {
       noDsh: 'No DSH yet?',
       getDsh: 'Get DeepSeek Harness from DeepSeek first',
       desktopHint: `Use DSH ${DSH_VERSION} first. Copy this npm package name, paste it into Plugins → Add plugin, and click Install.`,
-      cliHint: `Use DSH ${DSH_VERSION}; 0.2.0-rc.2 is also qualified. Run this line in a terminal, then open it with dsh web.`,
+      cliHint: `Use DSH ${DSH_VERSION}. Run this line in a terminal, then open it with dsh web.`,
     },
     qqCopied: 'Group number copied',
     qqFailed: `Copy failed. The QQ group number is ${QQ_GROUP}; copy it by hand.`,
@@ -824,9 +824,9 @@ const en: Copy = {
   features: {
     kicker: 'Features',
     title: 'Every Bot is a colleague',
-    lead: `v${VERSION} is out: call your Bots and share your screen or camera on supported platforms; search saved mobile chats and open charts and rich documents from Bots.`,
+    lead: `v${VERSION} adds Team mode, local Subscription Engines, and settings by environment. It also fixes upgrades from the QQ hotfix and restores timed questions after restart.`,
     release: {
-      text: 'Real-time calls need a supported Mac/Windows Host over LAN or Tailscale. Mobile apps are released separately.',
+      text: 'Back up your Profile before upgrading. The iOS beta is on TestFlight. Android is in Google Play review.',
       label: `Read the ${VERSION} changelog`,
       href: `/en/changelog/#v${VERSION}`,
     },
@@ -865,8 +865,8 @@ const en: Copy = {
         icon: 'present',
         demo: 'mobile',
         title: 'Mobile app',
-        body: 'Scan a QR code to pair your phone with the Host on your computer; access survives restarts and you can revoke it anytime. Chat with Bots in DMs and groups as Markdown replies stream in. Get notified about requests and replies, and decide tool approvals right from the notification. Watch a Bot’s Browser or Computer live and take over, and see usage, Memory activity, schedules and models in its profile. Native on iOS and Android. Install the Android app from Google Play or the iOS beta via TestFlight.',
-        cta: { label: 'Download the mobile app', href: '#install' },
+        body: 'Scan a QR code to pair your phone with the Host on your computer; access survives restarts and you can revoke it anytime. Chat with Bots in DMs and groups as Markdown replies stream in. Get notified about requests and replies, and decide tool approvals right from the notification. Watch a Bot’s Browser or Computer live and take over, and see usage, Memory activity, schedules and models in its profile. Native on iOS and Android. The iOS beta is available through TestFlight. The Android app is in Google Play review.',
+        cta: { label: 'Check mobile app availability', href: '#install' },
       },
       {
         icon: 'subagent',

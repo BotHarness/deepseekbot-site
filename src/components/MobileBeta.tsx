@@ -1,7 +1,7 @@
 import { Smartphone } from 'lucide-react';
 import type { Lang } from '../content';
 import { HERO_COPY } from '../heroCopy';
-import { GOOGLE_PLAY_URL, TESTFLIGHT_URL } from '../mobileBeta';
+import { TESTFLIGHT_URL } from '../mobileBeta';
 
 export function MobileBeta({ lang, placement }: { lang: Lang; placement: 'hero' | 'install' }) {
   const t = HERO_COPY[lang];
@@ -16,15 +16,10 @@ export function MobileBeta({ lang, placement }: { lang: Lang; placement: 'hero' 
         <Smartphone size={16} aria-hidden="true" />
         {t.ios}
       </a>
-      <a
-        className="beta-button beta-button--android"
-        href={GOOGLE_PLAY_URL}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <span className="beta-button beta-button--android">
         <Smartphone size={16} aria-hidden="true" />
         {t.android}
-      </a>
+      </span>
     </div>
   );
 }

@@ -54,7 +54,7 @@ export const HOMEPAGE_COPY = {
     people: '和你的人类团队一起工作',
     team: '把一台 Host 变成团队工作区',
     teamBody:
-      'Owner 可以在通过执行隔离检查的 Linux Host 上开启 Team mode 试用。成员各自登录，能看到自己的私有 Bot，也能在有权限的公共频道里协作。',
+      'Owner 在 Team 工作台开启团队模式，成员各自登录，用自己的 Bot，在有权限的频道里协作。成员 Bot 的命令隔离需要通过检查的 Linux Host，其他环境只供试用。',
     memberPicker: '切换成员',
     channelsFor: (name: string) => `${name} 的频道`,
     privateBot: '私有 Bot',
@@ -148,7 +148,7 @@ export const HOMEPAGE_COPY = {
     people: 'Work with your human team',
     team: 'One Host for the team',
     teamBody:
-      'The Owner can opt into the Team mode trial on a Linux Host that passes execution isolation checks. Each member signs in to see their own private Bots and work in public Channels they can access.',
+      'The Owner turns on Team mode in the Team workbench. Members sign in with their own accounts to use private Bots and work in Channels they can access. Member Bot command isolation requires a Linux Host that passes isolation checks. Other environments are trial-only.',
     memberPicker: 'Switch member',
     channelsFor: (name: string) => `${name}’s Channels`,
     privateBot: 'Private Bot',
