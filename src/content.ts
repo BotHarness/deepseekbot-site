@@ -327,7 +327,7 @@ const zh: Copy = {
     title: '每个 Bot 都是一位同事',
     lead: `v${VERSION} 已发布，带来 Team mode、本机订阅引擎和按环境划分的设置，并修复了 QQ 热修版升级和重启后的限时问题恢复。`,
     release: {
-      text: '升级前请备份原 Profile。iOS 测试版通过 TestFlight 提供，Android 版正在 Google Play 审核。',
+      text: '升级前请备份原 Profile。手机 App：iOS 可加入 TestFlight 测试，Android 可从 Google Play 安装。',
       label: `查看 ${VERSION} 更新日志`,
       href: `/changelog/#v${VERSION}`,
     },
@@ -366,8 +366,8 @@ const zh: Copy = {
         icon: 'present',
         demo: 'mobile',
         title: '手机 App',
-        body: '扫码把手机和电脑上的 Host 配对，电脑重启后依然有效，也能随时撤销。在手机上和 Bot 私聊、进群聊，回复以 Markdown 流式显示；请求和回复会推送通知，工具审批在通知里就能处理。还能实时查看 Bot 的浏览器和电脑并接管，在 Bot 资料里看用量、Memory 活动、定时任务和模型。iOS 与 Android 都是原生界面。iOS 测试版可通过 TestFlight 安装，Android 版正在 Google Play 审核。',
-        cta: { label: '查看手机应用发布状态', href: '#install' },
+        body: '扫码把手机和电脑上的 Host 配对，电脑重启后依然有效，也能随时撤销。在手机上和 Bot 私聊、进群聊，回复以 Markdown 流式显示；请求和回复会推送通知，工具审批在通知里就能处理。还能实时查看 Bot 的浏览器和电脑并接管，在 Bot 资料里看用量、Memory 活动、定时任务和模型。iOS 与 Android 都是原生界面。iOS 可加入 TestFlight 测试，Android 可从 Google Play 安装。',
+        cta: { label: '下载手机应用', href: '#install' },
       },
       {
         icon: 'subagent',
@@ -826,7 +826,7 @@ const en: Copy = {
     title: 'Every Bot is a colleague',
     lead: `v${VERSION} adds Team mode, local Subscription Engines, and settings by environment. It also fixes upgrades from the QQ hotfix and restores timed questions after restart.`,
     release: {
-      text: 'Back up your Profile before upgrading. The iOS beta is on TestFlight. Android is in Google Play review.',
+      text: 'Back up your Profile before upgrading. Mobile app: join the TestFlight beta on iOS, or install from Google Play on Android.',
       label: `Read the ${VERSION} changelog`,
       href: `/en/changelog/#v${VERSION}`,
     },
@@ -865,8 +865,8 @@ const en: Copy = {
         icon: 'present',
         demo: 'mobile',
         title: 'Mobile app',
-        body: 'Scan a QR code to pair your phone with the Host on your computer; access survives restarts and you can revoke it anytime. Chat with Bots in DMs and groups as Markdown replies stream in. Get notified about requests and replies, and decide tool approvals right from the notification. Watch a Bot’s Browser or Computer live and take over, and see usage, Memory activity, schedules and models in its profile. Native on iOS and Android. The iOS beta is available through TestFlight. The Android app is in Google Play review.',
-        cta: { label: 'Check mobile app availability', href: '#install' },
+        body: 'Scan a QR code to pair your phone with the Host on your computer; access survives restarts and you can revoke it anytime. Chat with Bots in DMs and groups as Markdown replies stream in. Get notified about requests and replies, and decide tool approvals right from the notification. Watch a Bot’s Browser or Computer live and take over, and see usage, Memory activity, schedules and models in its profile. Native on iOS and Android. Join the TestFlight beta on iOS, or install from Google Play on Android.',
+        cta: { label: 'Get the mobile app', href: '#install' },
       },
       {
         icon: 'subagent',

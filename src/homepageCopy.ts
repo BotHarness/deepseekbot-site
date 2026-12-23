@@ -1,4 +1,5 @@
 import type { Lang } from './content';
+import { DSH_VERSION, VERSION } from './installRelease.ts';
 
 export const HOMEPAGE_COPY = {
   zh: {
@@ -32,7 +33,10 @@ export const HOMEPAGE_COPY = {
     cloneGuide: '查看 Bot 的导出与导入',
     install: '从安装到发出第一条消息',
     installSteps: [
-      { title: '下载 DeepSeek Harness', body: '安装并打开桌面端，进入你的 Profile。' },
+      {
+        title: '安装 DeepSeek Harness',
+        body: `请用 DSH ${DSH_VERSION}。Tobs ${VERSION} 暂不支持 DSH 0.3，桌面端目前的下载也是 0.3。`,
+      },
       {
         title: '安装并启用 Tobs',
         body: '在「插件 → 添加插件」里粘贴包名，安装后点击「立即启用」。',
@@ -40,7 +44,7 @@ export const HOMEPAGE_COPY = {
       { title: '配置模型', body: '切到 Bot 模式，按引导在 DSH 中配好兼容模型和 API Key。' },
       { title: '创建第一个 Bot', body: '给它起个名字、告诉它负责什么，然后发出第一条消息。' },
     ],
-    download: '下载桌面端',
+    download: '查看安装方法',
     setupModels: '模型配置',
     getStarted: '打开使用指南',
     features: 'Tobs 能让 Bot 做什么',
@@ -117,8 +121,8 @@ export const HOMEPAGE_COPY = {
     install: 'From install to your first chat',
     installSteps: [
       {
-        title: 'Download DeepSeek Harness',
-        body: 'Install and open the desktop app, then open your Profile.',
+        title: 'Install DeepSeek Harness',
+        body: `Use DSH ${DSH_VERSION}. Tobs ${VERSION} does not support DSH 0.3 yet, and the current desktop download is 0.3.`,
       },
       {
         title: 'Install and enable Tobs',
@@ -133,7 +137,7 @@ export const HOMEPAGE_COPY = {
         body: 'Give it a name, describe what it handles, and send it a real task.',
       },
     ],
-    download: 'Download desktop',
+    download: 'How to install it',
     setupModels: 'Model setup',
     getStarted: 'Open the user guide',
     features: 'What Bots can do with Tobs',

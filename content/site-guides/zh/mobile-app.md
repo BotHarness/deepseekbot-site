@@ -13,7 +13,7 @@ DeepSeekBot 手机 App 是你自己电脑上 DeepSeek Harness（DSH）的遥控�
 ## 准备
 
 - 一台 Apple 芯片、macOS 13 或更高版本的 Mac，或 Windows 10 或更高版本的 64 位电脑，用手机时保持开机。Intel 芯片的 Mac 和 Linux 可以用命令行安装。
-- iPhone 用户可通过 [TestFlight](https://testflight.apple.com/join/sA9EznXr) 安装 Tobs 测试版。Android 版正在 Google Play 审核，暂不提供公开安装。可通过 QQ 群 1125565676 或 [Discord](https://discord.gg/aEB2Ayhu7B) 联系开发者，咨询 Android 内测。
+- iPhone 用户可通过 [TestFlight](https://testflight.apple.com/join/sA9EznXr) 安装 Tobs 测试版。Android 用户可从 [Google Play](https://play.google.com/store/apps/details?id=app.deepseekbot.mobile) 安装。无法访问 Google Play 时，可通过 QQ 群 1125565676 或 [Discord](https://discord.gg/aEB2Ayhu7B) 联系开发者。
 - 一个 [DeepSeek API Key](https://platform.deepseek.com/api_keys)，或者一个用来登录的 DeepSeek 账号，Bot 才能回复。
 - 一个 Tailscale 账号，可以用 Google、Microsoft、GitHub、Apple 等账号注册。
 
@@ -28,6 +28,8 @@ DeepSeekBot 手机 App 是你自己电脑上 DeepSeek Harness（DSH）的遥控�
 ## 1. 安装 DeepSeek Harness
 
 DeepSeek Harness（DSH）是 DeepSeek 开源的 AI Agent 桌面应用，DeepSeekBot 作为插件运行在它里面。本教程使用 **0.2.1-rc.2** 版本。
+
+> **先看版本**：官网的桌面端下载目前是 DSH 0.3，Tobs 1.8.0 暂不支持它。现在新安装请按[安装托布 Tobs](/docs/installation) 里的命令使用 DSH 0.2.1-rc.3，装好后从下面的第 2 步继续。
 
 **下载**：打开 [DeepSeek Harness 下载页](https://www.deepseek.com/harness/)，点 **下载 macOS 版** 或 **下载 Windows 版**；也可以直接下载安装包：
 
