@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { GOOGLE_PLAY_URL, mobileInstallEvent, TESTFLIGHT_URL } from '../src/mobileBeta.ts';
+import {
+  ANDROID_APK_URL,
+  GOOGLE_PLAY_URL,
+  mobileInstallEvent,
+  TESTFLIGHT_URL,
+} from '../src/mobileBeta.ts';
 import { setupPrompt } from '../src/setupPrompt.ts';
 import { DESKTOP_PACKAGE, DSH_VERSION } from '../src/installRelease.ts';
 import { COMMUNITY_LINKS, QQ_GROUP } from '../src/communityLinks.ts';
@@ -18,6 +23,10 @@ test('mobile install clicks identify platform and placement without URL query or
         { platform: 'android', destination: 'google_play', placement },
       ],
     );
+    assert.deepEqual(mobileInstallEvent(new URL(ANDROID_APK_URL), placement), [
+      'mobile_beta:install_link_click',
+      { platform: 'android', destination: 'apk', placement },
+    ]);
   }
 });
 
@@ -32,6 +41,8 @@ test('unrelated and lookalike links cannot count as a Tobs installation click', 
     'https://play.google.com/store/apps/details',
     'https://play.google.com/store/apps?id=app.deepseekbot.mobile',
     GOOGLE_PLAY_URL + '&id=other.app',
+    'https://download.tobs.app.evil.invalid/android/tobs.apk',
+    'https://download.tobs.app/android/other.apk',
     'https://discord.gg/aEB2Ayhu7B',
   ])
     assert.equal(mobileInstallEvent(new URL(url), 'install'), null);
@@ -71,6 +82,7 @@ test('mobile follow-up is opt-in and supplies TestFlight, Google Play and pairin
     const prompt = setupPrompt(lang);
     assert.ok(prompt.includes(TESTFLIGHT_URL));
     assert.ok(prompt.includes(GOOGLE_PLAY_URL));
+    assert.ok(prompt.includes(ANDROID_APK_URL));
     assert.doesNotMatch(prompt, /Google Play 审核|Google Play review/);
     assert.ok(prompt.includes(COMMUNITY_LINKS.discord));
     assert.ok(prompt.includes(QQ_GROUP));
