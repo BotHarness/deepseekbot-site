@@ -172,14 +172,16 @@
   border-width: 3px;
 }
 .setup-button:hover,
-a.beta-button:hover {
+a.beta-button:hover,
+summary.beta-button:hover {
   translate: 0 -1px;
 }
 .beta-button {
   white-space: nowrap;
   font-size: 13px;
 }
-a.beta-button {
+a.beta-button,
+summary.beta-button {
   color: var(--mobile-button-ink);
 }
 .beta-button--ios {
@@ -203,6 +205,46 @@ a.beta-button {
   min-width: 132px;
   font-size: 18px;
   padding: 10px 18px;
+}
+.android-downloads {
+  position: relative;
+}
+.android-downloads > summary {
+  list-style: none;
+}
+.android-downloads > summary::-webkit-details-marker {
+  display: none;
+}
+.android-downloads[open] .android-downloads-chevron {
+  rotate: 180deg;
+}
+.android-downloads-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 6;
+  min-width: 100%;
+  border: 2px solid var(--px-ink);
+  background: var(--bubble);
+  box-shadow: 3px 3px 0 var(--px-shadow);
+}
+.android-downloads-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  color: var(--ink);
+  font: 18px var(--pixel-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.android-downloads-menu a + a {
+  border-top: 2px solid var(--px-ink);
+}
+.android-downloads-menu a:hover {
+  background: var(--mobile-android);
+  color: var(--mobile-button-ink);
 }
 .setup-hint {
   margin: 0;
