@@ -13,7 +13,7 @@ The software is free. DSH and DeepSeekBot are open source and need no account. T
 ## What you need
 
 - A Mac with Apple silicon (macOS 13 or later) or a Windows 10 or later x64 computer that stays on while you use the phone. Intel Macs and Linux work with the command-line install.
-- On iPhone, install the Tobs beta via [TestFlight](https://testflight.apple.com/join/sA9EznXr). The Android app is in Google Play review and is not available for public installation. Contact the developers in QQ group 1125565676 or on [Discord](https://discord.gg/aEB2Ayhu7B) about Android beta access.
+- On iPhone, install the Tobs beta via [TestFlight](https://testflight.apple.com/join/sA9EznXr). On Android, install Tobs from [Google Play](https://play.google.com/store/apps/details?id=app.deepseekbot.mobile). If you cannot access Google Play, contact the developers in QQ group 1125565676 or on [Discord](https://discord.gg/aEB2Ayhu7B).
 - A [DeepSeek API key](https://platform.deepseek.com/api_keys), or a DeepSeek account to sign in with, so your Bots can reply.
 - A Tailscale account. You can sign up with Google, Microsoft, GitHub, Apple and others.
 
@@ -28,6 +28,8 @@ The steps:
 ## 1. Install DeepSeek Harness
 
 DeepSeek Harness (DSH) is DeepSeek's open-source desktop app for AI agents. DeepSeekBot runs inside it as a plugin. This guide uses version **0.2.1-rc.2**.
+
+> **Check the version first.** The official desktop download is currently DSH 0.3, which Tobs 1.8.0 does not support yet. For a new install, use the DSH 0.2.1-rc.3 command in [Install Tobs](/docs/installation), then continue from step 2 below.
 
 **Download.** Open the [DeepSeek Harness download page](https://www.deepseek.com/en/harness/) and click **Download for macOS** or **Download for Windows**, or download the installer directly:
 

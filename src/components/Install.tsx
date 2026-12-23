@@ -83,7 +83,7 @@ export function Install({ copy, lang }: { copy: Copy; lang: Lang }) {
             <InstallCard key={step.title} n={i + 1} title={step.title}>
               <p>{step.body}</p>
               {i === 0 ? (
-                <a className="workflow-link" href={t.desktop.downloadUrl}>
+                <a className="workflow-link" href={guidePath(lang, 'installation')}>
                   {home.download} →
                 </a>
               ) : null}

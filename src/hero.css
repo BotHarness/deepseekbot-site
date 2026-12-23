@@ -186,7 +186,7 @@ a.beta-button {
   background: var(--mobile-ios);
 }
 .beta-button--android {
-  cursor: default;
+  background: var(--mobile-android);
 }
 .mobile-beta {
   display: flex;
