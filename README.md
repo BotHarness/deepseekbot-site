@@ -92,7 +92,7 @@ For repeatable local model setup across product worktrees, see the
 ## Analytics
 
 Homepage mobile links use the existing analytics configuration and consent behavior.
-`mobile_beta:install_link_click` records `platform`, `destination`, and `placement` for TestFlight on iOS and Google Play on Android.
+`mobile_beta:install_link_click` records `platform`, `destination`, and `placement` for TestFlight on iOS and for Google Play and the APK on Android.
 `install:setup_prompt_copy` records only `placement: hero`.
 These events measure visitor actions on the site. The scripted Hero excludes message text from its demo events.
 
