@@ -36,7 +36,7 @@ DeepSeekBot 手机 App 是你自己电脑上 DeepSeek Harness（DSH）的遥控�
 
 DeepSeek Harness（DSH）是 DeepSeek 开源的 AI Agent 桌面应用，DeepSeekBot 作为插件运行在它里面。本教程使用 **0.2.1-rc.2** 版本。
 
-> **先看版本**：官网的桌面端下载目前是 DSH 0.3，Tobs 1.8.0 暂不支持它。现在新安装请按[安装托布 Tobs](/docs/installation) 里的命令使用 DSH 0.2.1-rc.3，装好后从下面的第 2 步继续。
+> **先看版本**：官网的桌面端下载目前是 DSH 0.3，需要 Tobs 1.8.1 或以上版本。界面可能和下面的截图略有不同。
 
 **下载**：打开 [DeepSeek Harness 下载页](https://www.deepseek.com/harness/)，点 **下载 macOS 版** 或 **下载 Windows 版**；也可以直接下载安装包：
 
@@ -58,10 +58,10 @@ DeepSeek Harness（DSH）是 DeepSeek 开源的 AI Agent 桌面应用，DeepSeek
 
 也可以点 **稍后配置**，之后再到设置里添加模型提供商。想确认安装的版本，打开应用菜单 → **关于 DeepSeek Harness**。DeepSeekBot 1.4.1 支持 DSH 0.2.0-rc.2 及之后的 0.2.x 版本，所以下载到更新的 0.2.x 也可以用。
 
-**命令行安装（Intel 芯片的 Mac、Linux，或者你更喜欢命令行）**：需要 Node 22 以上：
+**命令行安装（Intel 芯片的 Mac、Linux，或者你更喜欢命令行）**：需要 Node 24.22.3 或更高的 Node 24，或 26.13.1 及以上：
 
 ```bash
-npm i -g @deepseek-ai/dsh@0.2.1-rc.2
+npm i -g @deepseek-ai/dsh@0.3.0-rc.4
 dsh web
 ```
 

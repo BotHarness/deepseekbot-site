@@ -51,7 +51,7 @@ DeepSeek Harness（DSH）是 DeepSeek 开源的 AI Agent 桌面应用，DeepSeek
 
 也可以点 **稍后配置**，之后再到设置里添加模型提供商。想确认安装的版本，打开应用菜单 → **关于 DeepSeek Harness**。DeepSeekBot 1.4.1 支持 DSH 0.2.0-rc.2 及之后的 0.2.x 版本，所以下载到更新的 0.2.x 也可以用。
 
-**命令行安装（Intel 芯片的 Mac、Linux，或者你更喜欢命令行）**：需要 Node 22 以上：
+**命令行安装（Intel 芯片的 Mac、Linux，或者你更喜欢命令行）**：需要 Node 24.22.3 或更高的 Node 24，或 26.13.1 及以上：
 
 ```bash
 npm i -g @deepseek-ai/dsh@0.3.0-rc.4

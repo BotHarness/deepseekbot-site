@@ -51,7 +51,7 @@ The desktop app does not support Intel Macs yet; use the command-line install be
 
 You can also click **Set up later** and add a model provider in settings afterwards. To check the installed version, open the app menu → **About DeepSeek Harness**. DeepSeekBot 1.4.1 works with DSH 0.2.0-rc.2 and later 0.2.x releases, so a newer 0.2.x download also works.
 
-**Command line (Intel Mac, Linux, or if you prefer it).** With Node 22 or later:
+**Command line (Intel Mac, Linux, or if you prefer it).** With Node 24.22.3 or later in Node 24, or 26.13.1 or later:
 
 ```bash
 npm i -g @deepseek-ai/dsh@0.3.0-rc.4

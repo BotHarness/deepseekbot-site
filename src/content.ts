@@ -708,7 +708,7 @@ const zh: Copy = {
       ],
       downloadUrl: 'https://www.deepseek.com/harness/',
     },
-    lead: '需要 Node.js 22 或更高版本。',
+    lead: '需要 Node.js 24.22.3 或更高的 Node 24，或 26.13.1 及以上。',
     steps: ['安装 DeepSeek Harness', '把 Tobs 装进 web Profile', '启动并打开 Bot mode'],
     next: {
       button: '查看接入与配置',
@@ -1211,7 +1211,7 @@ const en: Copy = {
       ],
       downloadUrl: 'https://www.deepseek.com/en/harness/',
     },
-    lead: 'Requires Node.js 22 or later.',
+    lead: 'Requires Node.js 24.22.3 or later in Node 24, or 26.13.1 or later.',
     steps: [
       'Install DeepSeek Harness',
       'Add Tobs to the web Profile',
