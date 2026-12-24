@@ -1,5 +1,5 @@
 import type { Lang } from './content';
-import { DSH_VERSION, VERSION } from './installRelease.ts';
+import { DSH_VERSION } from './installRelease.ts';
 
 export const HOMEPAGE_COPY = {
   zh: {
@@ -35,7 +35,7 @@ export const HOMEPAGE_COPY = {
     installSteps: [
       {
         title: '安装 DeepSeek Harness',
-        body: `请用 DSH ${DSH_VERSION}。Tobs ${VERSION} 暂不支持 DSH 0.3，桌面端目前的下载也是 0.3。`,
+        body: `推荐 DSH ${DSH_VERSION}。桌面端目前的下载也是 0.3，需要 Tobs 1.8.1 或以上版本。`,
       },
       {
         title: '安装并启用 Tobs',
@@ -122,7 +122,7 @@ export const HOMEPAGE_COPY = {
     installSteps: [
       {
         title: 'Install DeepSeek Harness',
-        body: `Use DSH ${DSH_VERSION}. Tobs ${VERSION} does not support DSH 0.3 yet, and the current desktop download is 0.3.`,
+        body: `We recommend DSH ${DSH_VERSION}. The current desktop download is also 0.3, which needs Tobs 1.8.1 or later.`,
       },
       {
         title: 'Install and enable Tobs',

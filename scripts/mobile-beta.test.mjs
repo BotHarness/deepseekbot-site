@@ -53,7 +53,7 @@ test('both setup prompts target the published package and desktop-owned Profile'
     const prompt = setupPrompt(lang);
     assert.ok(prompt.includes(DESKTOP_PACKAGE));
     assert.ok(prompt.includes(DSH_VERSION));
-    assert.match(prompt, /暂不支持 DSH 0\.3|does not support DSH 0\.3 yet/);
+    assert.match(prompt, /需要 Tobs 1\.8\.1 或以上|needs Tobs 1\.8\.1 or later/);
     assert.ok(prompt.includes(`plugin --profile desktop add ${DESKTOP_PACKAGE}`));
     assert.ok(prompt.includes('runtime/cli/bin/dsh'));
     assert.doesNotMatch(
