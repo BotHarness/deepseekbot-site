@@ -29,7 +29,7 @@ The steps:
 
 DeepSeek Harness (DSH) is DeepSeek's open-source desktop app for AI agents. DeepSeekBot runs inside it as a plugin. This guide uses version **0.2.1-rc.2**.
 
-> **Check the version first.** The official desktop download is currently DSH 0.3, which Tobs 1.8.0 does not support yet. For a new install, use the DSH 0.2.1-rc.3 command in [Install Tobs](/docs/installation), then continue from step 2 below.
+> **Check the version first.** The official desktop download is currently DSH 0.3, which needs Tobs 1.8.1 or later. Its screens may differ slightly from the screenshots below.
 
 **Download.** Open the [DeepSeek Harness download page](https://www.deepseek.com/en/harness/) and click **Download for macOS** or **Download for Windows**, or download the installer directly:
 
@@ -54,7 +54,7 @@ You can also click **Set up later** and add a model provider in settings afterwa
 **Command line (Intel Mac, Linux, or if you prefer it).** With Node 22 or later:
 
 ```bash
-npm i -g @deepseek-ai/dsh@0.2.1-rc.2
+npm i -g @deepseek-ai/dsh@0.3.0-rc.4
 dsh web
 ```
 

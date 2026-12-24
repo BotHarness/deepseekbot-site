@@ -5,7 +5,7 @@ if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(identity.version)) {
 }
 
 export const VERSION = identity.version;
-export const DSH_VERSION = '0.2.1-rc.3';
+export const DSH_VERSION = '0.3.0-rc.4';
 const packageName = 'packageName' in identity ? identity.packageName : 'deepseekbot';
 if (packageName !== 'deepseekbot' && packageName !== '@botharness/tobs') {
   throw new Error('Install identity must name a supported product package');
