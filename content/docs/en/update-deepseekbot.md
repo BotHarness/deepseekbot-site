@@ -4,7 +4,7 @@
   "description": "Install a new DeepSeekBot release from Bot settings and restart DSH.",
   "order": 27,
   "source": "docs/update-deepseekbot.md",
-  "sourceRevision": "57745b1cc02225ed754a8b1cf5dbe7d77a176a11"
+  "sourceRevision": "b6fe995e43699ce3b85881f6fb3ab7db003bdc69"
 }
 ---
 
@@ -14,9 +14,9 @@
 
 ## Automatic compatible-update notices
 
-When you enter Bot mode, DeepSeekBot automatically checks in the background for new versions compatible with your DSH installation. When an update is available, a prompt clearly displays your current DeepSeekBot version, DSH version, and the recommended target version along with release notes.
+The update-notice change in [#2173](https://github.com/BotHarness/DeepSeekBot/issues/2173) checks for compatible releases when you enter Bot mode. The modal distinguishes your running DeepSeekBot version, your DSH version and the exact offered version. It waits for onboarding and installed-version release notes. Dismissing a target suppresses its automatic notice in that local Profile; **Bot settings → About** still offers it, and a newer target can notify again. Offline or incomplete checks never mean “up to date”.
 
-Dismissing the prompt suppresses repeated notices for that release, allowing you to upgrade whenever you are ready via **Bot settings → About**. If you are offline or the check fails to complete, the system will retain your current setup and recheck next time. Note that DSH Desktop's own update indicator applies to the host application itself, independently of the DeepSeekBot plugin.
+Published 1.3.1 and older Clients do not gain this code when a new npm version appears. Use their existing **Bot settings → DeepSeekBot version → Check for updates**, or the manual command below, for the first transition. Unpublished 1.4.0 test metadata is not evidence that 1.4.0 is available. DSH Desktop's own update badge refers to DSH, not DeepSeekBot.
 
 ## Check your version
 
@@ -59,17 +59,69 @@ After the restart, go back to **Bot settings**. The version row reads **Version 
 
 ## Update by hand
 
-If there is no **Update now** button, or the one-click update fails, run this in a terminal on the computer that runs DSH:
+If there is no **Update now** button, or the one-click update fails, update in a terminal on the computer that runs DSH.
+
+Tobs is published under two package names, so first check which one you installed. For the desktop app, replace `web` with `desktop` in every command in this section:
+
+```bash
+dsh plugin --profile web list
+```
+
+If the list shows `@botharness/tobs`, the package the installation guide uses, run:
+
+```bash
+dsh plugin --profile web add @botharness/tobs@<version>
+```
+
+If it shows only `deepseekbot`, the package older installs use, run:
 
 ```bash
 dsh plugin --profile web add deepseekbot@<version>
 ```
 
-Replace `<version>` with the version to install, for example `deepseekbot@1.0.3`. The update card in Settings shows the full command ready to copy. Then restart DSH: for the web app, press Ctrl+C in its terminal and run the same `dsh web` command again, keeping any options you started it with, such as `--port`; for the desktop app, quit it completely and open it again.
+Replace `<version>` with the version to install; the update card in Settings shows it, and the [installation guide](https://tobs.app/en/docs/installation/) lists the current verified version. Always update the package you already have. Adding the other one leaves two copies of Tobs in the Profile; if that already happened, see [Repair a Profile with two Tobs packages](#repair-a-profile-with-two-tobs-packages).
 
-The DSH Plugins page cannot upgrade an installed plugin yet. To update the desktop app by hand, use the same command with `web` replaced by the desktop profile name: the folder name under `profiles/` in the DSH data directory (`~/.dsh` by default).
+> In 1.8.1 and earlier, the update card always shows the `deepseekbot` command, and **Update now** is missing if you installed `@botharness/tobs` ([#6407](https://github.com/BotHarness/DeepSeekBot/issues/6407)). Do not copy the command from the card in that case; use the `@botharness/tobs` command above.
+
+Then restart DSH: for the web app, press Ctrl+C in its terminal and run the same `dsh web` command again, keeping any options you started it with, such as `--port`; for the desktop app, quit it completely and open it again.
+
+The DSH Plugins page cannot upgrade an installed plugin yet. To update the desktop app by hand, use the same command with `web` replaced by the desktop profile name, normally `desktop`: the folder name under `profiles/` in the DSH data directory (`~/.dsh` by default).
 
 On DSH 0.2.1, **Update now** in DeepSeekBot 1.4.1 and earlier reports that the update failed: the DSH Plugin Manager refuses to overwrite an installed package. Later versions upgrade in place from the npm package tarball, and the page reloads without a restart. While you are on 1.4.1 or earlier, update once by hand with the command in this section; for the desktop app, fully quit DSH first and use the `desktop` profile.
+
+### Repair a Profile with two Tobs packages
+
+If a Profile that already had one Tobs package got the other one too, both are enabled. Tobs then shows its version as `unknown` and can no longer check for or install updates. Your chats and memory are not affected.
+
+1. Run `dsh plugin --profile web list` and note both versions. Quit DSH, then copy the DSH data directory (`~/.dsh` by default) somewhere safe. The copy contains your chats, so keep it private.
+2. Keep `@botharness/tobs` and remove `deepseekbot`. As above, replace `web` with your Profile name if it is different:
+
+```bash
+dsh plugin --profile web remove deepseekbot
+dsh plugin --profile web add @botharness/tobs@<version>
+```
+
+3. Start DSH again. **Settings → Bot settings** shows the version number, and `dsh plugin --profile web list` shows only `@botharness/tobs`. If you used the `deepseekbot` command in a terminal, use `tobs` from now on.
+
+For `<version>`, use the newer of the two versions you noted, or a later one. An older version cannot open a database that a newer one has upgraded.
+
+## Get nightly builds
+
+**Bot settings → About → Update channel** offers **Stable** and **Nightly**. Stable is the default and only follows released versions. Nightly follows the newest build, made every night from the latest code, and may be unstable. A running nightly has a **Nightly** label next to its version number.
+
+When you switch a stable install to Nightly, Tobs first backs up this environment to `botharness/release-backups/` in the DSH data directory. If the backup fails, you stay on Stable. The backup contains your chats, so keep it private. Tobs does not delete older ones.
+
+To leave Nightly, choose **Stable**. Tobs keeps running the nightly and offers the next stable release that is newer than it. No restore is needed.
+
+To go back to the older stable version right away, you need the backup, because an older version cannot open a database that a newer one has upgraded. Install that stable version by hand, then restore the backup into a new folder. The About page shows the command:
+
+```bash
+tobs profile-backup-restore --file "<backup>" --new-home "<new folder>" --confirm
+```
+
+Anything added after the switch is not in the backup. See [Complete environment backup and restore](/docs/settings#complete-environment-backup-and-restore) for what it contains and how to start the restored folder.
+
+In a terminal, `tobs release-channel` shows the channel and the backup, and `tobs release-channel-set nightly --confirm` or `tobs release-channel-set stable` changes it.
 
 ## Update other BotHarness plugins
 
@@ -84,4 +136,5 @@ Other BotHarness plugins, such as VRM Companion, are listed under **Bot settings
 | The install needs dependency build scripts approved | Approve them on the DSH Plugins page, or update by hand.                                                                                                                     |
 | The update failed                                   | The card shows the error and the path to the full log. Before you send us the log, check it for API keys, tokens or other secrets and remove them. Update by hand meanwhile. |
 | DSH could not restart itself                        | Restart by hand as the card shows: Ctrl+C in the terminal, then run the same `dsh web` command again with its original options.                                              |
+| The version shows `unknown` after updating by hand  | The Profile may hold two Tobs packages. Follow [Repair a Profile with two Tobs packages](#repair-a-profile-with-two-tobs-packages).                                          |
 | The page does not come back after a restart         | Reload the page. If it asks you to sign in, open the newest sign-in link in the terminal.                                                                                    |
