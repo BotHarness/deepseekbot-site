@@ -15,7 +15,7 @@ The software is free. DSH and DeepSeekBot are open source and need no account. T
 
 **Watch the whole flow first:** [1-minute video](https://youtube.com/shorts/MWGKtM5xwkQ).
 
-**Version scope:** checked against DeepSeek Harness desktop `0.2.1-rc.2`, the DeepSeekBot plugin `1.4.1` and the iOS beta on TestFlight (October 21, 2026). The versions to install are now plugin `1.8.1` and DSH `0.3.0-rc.4`; the screenshots still show the older screens.
+**Version scope:** checked against DeepSeek Harness desktop `0.2.1-rc.2`, the DeepSeekBot plugin `1.4.1` and the iOS beta on TestFlight (October 21, 2026). The versions to install are now plugin `1.8.2` and DSH `0.3.0-rc.4`; the screenshots still show the older screens.
 
 ## What you need
 
@@ -73,7 +73,7 @@ dsh web
 2. In **Package name or address**, enter this exact value, keep **npm official registry**, and click **Install**:
 
    ```text
-   deepseekbot@1.8.1
+   deepseekbot@1.8.2
    ```
 
 3. When the task shows **Installed**, click **Enable now**. If DSH asks for a restart, restart it.

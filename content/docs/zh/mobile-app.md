@@ -15,7 +15,7 @@ DeepSeekBot 手机 App 是你自己电脑上 DeepSeek Harness（DSH）的遥控�
 
 **先看一遍完整流程**：[1 分钟演示视频](https://youtube.com/shorts/MWGKtM5xwkQ)。
 
-**版本范围**：按 DeepSeek Harness 桌面端 `0.2.1-rc.2`、DeepSeekBot 插件 `1.4.1` 和 TestFlight 上的 iOS 测试版核对（2026 年 10 月 21 日）。安装版本已更新为插件 `1.8.1` 和 DSH `0.3.0-rc.4`，截图仍是旧版界面。
+**版本范围**：按 DeepSeek Harness 桌面端 `0.2.1-rc.2`、DeepSeekBot 插件 `1.4.1` 和 TestFlight 上的 iOS 测试版核对（2026 年 10 月 21 日）。安装版本已更新为插件 `1.8.2` 和 DSH `0.3.0-rc.4`，截图仍是旧版界面。
 
 ## 准备
 
@@ -73,7 +73,7 @@ dsh web
 2. 在 **包名或地址** 里输入下面这一行，保持 **npm 官方源**，点 **安装**：
 
    ```text
-   deepseekbot@1.8.1
+   deepseekbot@1.8.2
    ```
 
 3. 显示 **已安装** 后点 **立即启用**。如果提示重启，就重启 DSH。
